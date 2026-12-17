@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c35">
+<title>ShiftCycle — Work Schedule Planner</title>
+<style>
+:root{--navy:#101c35;--navy2:#192a4b;--gold:#d7ad54;--ink:#172033;--muted:#6d7789;--line:#e3e7ee;--bg:#f4f6fa;--green:#dff3e7;--greenink:#17633b;--off:#edf0f5;--white:#fff;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(125deg,var(--navy),#20385f);color:#fff;padding:24px max(20px,calc((100vw - 1160px)/2));border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:22px}.brand h1{font-size:23px;letter-spacing:.4px;margin:0}.brand p{margin:2px 0 0;color:#c9d3e4;font-size:13px}
+main{max-width:1160px;margin:24px auto;padding:0 18px 40px}.intro{margin-bottom:18px}.intro h2{margin:0 0 5px;font-size:25px}.intro p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 4px 18px #16254408}
+.panel h3{margin:0 0 14px;font-size:17px}.field{margin:0 0 13px}.field label,.small-label{display:block;font-size:12px;font-weight:750;color:#4e5a6e;margin-bottom:6px;text-transform:uppercase;letter-spacing:.45px}
+input,select,textarea{width:100%;border:1px solid #d5dbe5;border-radius:10px;padding:10px 11px;font:inherit;color:var(--ink);background:#fff;min-height:42px}
+input:focus,select:focus,textarea:focus{outline:2px solid #d7ad5570;border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.days label{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:7px 0;font-size:12px;font-weight:700;cursor:pointer}.days input{display:none}.days label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:750;cursor:pointer;font-size:14px}.primary{background:var(--gold);color:#1b2433}.dark{background:var(--navy);color:#fff}.light{background:#eef1f6;color:var(--navy)}.danger{background:#fff0ef;color:#9d2f2b}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions .btn{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:#f6f8fb;border:1px solid var(--line);border-radius:13px;padding:12px}.stat strong{display:block;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.cal-head h3{margin:0;font-size:19px}.monthnav{display:flex;gap:6px}.monthnav button{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-size:18px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekday{text-align:center;font-size:11px;color:var(--muted);font-weight:800;padding:4px 0}.day{border:1px solid var(--line);background:#fff;border-radius:11px;min-height:76px;padding:7px 6px;text-align:left;cursor:pointer;position:relative;color:var(--ink)}.day.empty{border:0;background:transparent;cursor:default}.day .num{font-size:13px;font-weight:800}.day .tag{display:block;margin-top:6px;font-size:10px;font-weight:800;line-height:1.2}.day.work{background:var(--green);border-color:#bfe4ce;color:var(--greenink)}.day.off{background:var(--off);color:#657084}.day.holiday{background:#fff1d6;border-color:#f2d49a;color:#80520b}.day.vacation{background:#e8e5ff;border-color:#d0caff;color:#51439a}.day.selected{outline:3px solid var(--gold);outline-offset:1px}.day.outside{opacity:.38}
+.legend{display:flex;flex-wrap:wrap;gap:13px;margin:12px 0 0;color:var(--muted);font-size:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.editbox{margin-top:14px;padding:13px;border:1px dashed #cbd3df;border-radius:12px;background:#fafbfd}.editbox strong{display:block;margin-bottom:8px}.saved{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.savedrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f0f2f5}.savedrow span{font-size:13px;font-weight:650}.savedrow button{border:0;background:#eef1f6;border-radius:8px;padding:6px 9px;cursor:pointer}
+.note{font-size:12px;color:var(--muted);margin:10px 0 0}.notice{padding:12px;border-radius:12px;background:#fff8e9;border:1px solid #f0dfb7;color:#73531a;font-size:13px;margin-top:14px}
+footer{max-width:1160px;margin:0 auto;padding:0 18px 28px;color:#778194;font-size:12px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){header{padding:18px}.brand h1{font-size:20px}main{margin:16px auto;padding:0 12px 30px}.panel{padding:14px}.day{min-height:64px;padding:5px 4px}.day .tag{font-size:9px}.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:19px}.cal-head h3{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">SC</div><div><h1>ShiftCycle</h1><p>Build your rotation. Own your time.</p></div></div></header>
+<main>
+<div class="intro"><h2>Work schedule planner</h2><p>Create a repeating schedule, make day-by-day changes, and download a calendar file for your phone.</p></div>
+<div class="layout">
+<section class="panel">
+<h3>Schedule setup</h3>
+<div class="field"><label for="name">Schedule name</label><input id="name" value="My Work Schedule" maxlength="60"></div>
+<div class="field"><label for="startDate">Rotation start date</label><input id="startDate" type="date" value="2027-01-04"></div>
+<div class="field"><label for="pattern">Work pattern</label><select id="pattern">
+<option value="WWWWWOOWWWWWOOO">5 on / 2 off / 5 on / 3 off (15-day)</option>
+<option value="WWOOWWWOOWWWOO">2-2-3 rotation (14-day)</option>
+<option value="WWWWOOOO">4 on / 4 off</option>
+<option value="WWWWWOO">5 on / 2 off</option>
+<option value="WWWWWWO">6 on / 1 off</option>
+<option value="WWWWWWWOOOOOOO">7 on / 7 off</option>
+<option value="WWWWWWWWWWWWWWOOOOOOO">14 on / 7 off</option>
+<option value="WWWWOOOWWWOWWWOOO">DuPont-style (17-day)</option>
+<option value="weekly">Selected weekdays every week</option>
+<option value="custom">Custom repeating pattern</option>
+</select></div>
+<div class="field" id="customField" hidden><label for="customPattern">Custom pattern (W = work, O = off)</label><input id="customPattern" value="WWWWWOOWWWWWOOO" maxlength="60"><p class="note">Example: WWWWWOO means five workdays followed by two days off.</p></div>
+<div class="field" id="weeklyField" hidden><span class="small-label">Choose workdays</span><div class="days" id="weekdayChecks"></div></div>
+<div class="two">
+<div class="field"><label for="shiftStart">Shift starts</label><input id="shiftStart" type="time" value="05:00"></div>
+<div class="field"><label for="shiftEnd">Shift ends</label><input id="shiftEnd" type="time" value="17:00"></div>
+</div>
+<div class="field"><label for="horizon">Generate schedule for</label><select id="horizon"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12" selected>1 year</option><option value="24">2 years</option><option value="36">3 years</option></select></div>
+<div class="actions"><button class="btn dark" id="generate">Generate schedule</button><button class="btn light" id="reset">Reset edits</button></div>
+<div class="saved"><h3>Saved on this device</h3><div id="savedList"><p class="note">No saved schedules yet.</p></div><div class="actions" style="margin-top:10px"><button class="btn light" id="save">Save schedule</button></div><p class="note">Saved schedules stay in this browser on this device. They are not uploaded to a server.</p></div>
+</section>
+<section class="panel">
+<div class="stats">
+<div class="stat"><strong id="workCount">—</strong><span>Workdays</span></div>
+<div class="stat"><strong id="offCount">—</strong><span>Days off</span></div>
+<div class="stat"><strong id="hoursCount">—</strong><span>Scheduled hours</span></div>
+</div>
+<div class="cal-head"><h3 id="monthTitle">Calendar</h3><div class="monthnav"><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button></div></div>
+<div class="calendar" id="calendar"></div>
+<div class="legend"><span><i class="dot" style="background:#bfe8cf"></i>Work</span><span><i class="dot" style="background:#e2e6ed"></i>Off</span><span><i class="dot" style="background:#f5d99f"></i>Holiday</span><span><i class="dot" style="background:#d2ccff"></i>Vacation</span></div>
+<div class="editbox"><strong id="selectedLabel">Select a date to edit it</strong><div class="actions"><button class="btn light" id="toggleDay" disabled>Toggle work / off</button><button class="btn light" id="holiday" disabled>Mark holiday</button><button class="btn light" id="vacation" disabled>Mark vacation</button><button class="btn danger" id="clearSpecial" disabled>Clear special day</button></div><p class="note">Tap a calendar date to select it. A selected date can be changed independently of the repeating rotation.</p></div>
+<div class="actions" style="margin-top:16px"><button class="btn primary" id="exportIcs">Download calendar (.ics)</button><button class="btn light" id="exportCsv">Download CSV</button></div>
+<div class="notice">Calendar export includes work shifts as timed events, off days as all-day events, and any holidays or vacation days you mark. Import the .ics file into Apple Calendar, Google Calendar, or Outlook.</div>
+</section>
+</div>
+</main>
+<footer>ShiftCycle is a browser-based planner. Schedule data is stored locally in this browser. Exported calendar files are created on your device.</footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), MS=86400000, weekNames=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], weekFull=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+let days=[], overrides={}, special={}, selected=null, viewDate=new Date(2027,0,1);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12)};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function pattern(){let p=$("pattern").value;if(p==="custom")p=$("customPattern").value.toUpperCase().replace(/[^WO]/g,"");return p}
+function baseWork(d){let start=parse($("startDate").value);let p=pattern();if($("pattern").value==="weekly"){let chosen=[...document.querySelectorAll("#weekdayChecks input:checked")].map(x=>+x.value);return chosen.includes(d.getDay())}
+if(!p)return false;let delta=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate(),12)-start)/MS);return p[((delta%p.length)+p.length)%p.length]==="W"}
+function status(d){let k=iso(d);if(special[k])return special[k];if(overrides[k]!==undefined)return overrides[k]?"work":"off";return baseWork(d)?"work":"off"}
+function range(){let s=parse($("startDate").value), end=new Date(s.getFullYear(),s.getMonth()+Number($("horizon").value),s.getDate(),12);let a=[];for(let d=new Date(s);d<end;d=addDays(d,1))a.push(new Date(d));return a}
+function hours(){let [sh,sm]=$("shiftStart").value.split(":").map(Number),[eh,em]=$("shiftEnd").value.split(":").map(Number);let n=(eh*60+em)-(sh*60+sm);if(n<=0)n+=1440;return n/60}
+function updateStats(){let r=range(),w=0,o=0,h=0;r.forEach(d=>{let s=status(d);if(s==="work"){w++;h+=hours()}else o++});$("workCount").textContent=w;$("offCount").textContent=o;$("hoursCount").textContent=Number(h.toFixed(1)).toLocaleString()}
+function renderCalendar(){let y=viewDate.getFullYear(),m=viewDate.getMonth(),first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();$("monthTitle").textContent=viewDate.toLocaleDateString(undefined,{month:"long",year:"numeric"});let html=weekNames.map(n=>`<div class="weekday">${n}</div>`).join("");for(let i=0;i<first;i++)html+='<div class="day empty"></div>';for(let n=1;n<=last;n++){let d=new Date(y,m,n,12),k=iso(d),s=status(d),inRange=d>=parse($("startDate").value)&&d<new Date(parse($("startDate").value).getFullYear(),parse($("startDate").value).getMonth()+Number($("horizon").value),parse($("startDate").value).getDate(),12);let label=s==="work"?"WORK":s==="off"?"OFF":s.toUpperCase();html+=`<button class="day ${s} ${selected===k?"selected":""} ${inRange?"":"outside"}" data-date="${k}" ${inRange?"":"disabled"}><span class="num">${n}</span><span class="tag">${label}</span></button>`} $("calendar").innerHTML=html;document.querySelectorAll(".day[data-date]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.date;updateSelected();renderCalendar()}))}
+function updateSelected(){let ok=!!selected;["toggleDay","holiday","vacation","clearSpecial"].forEach(id=>$(id).disabled=!ok);if(!ok){$("selectedLabel").textContent="Select a date to edit it";return}let d=parse(selected),s=status(d);$("selectedLabel").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+" · "+s.toUpperCase()}
+function render(){updateStats();renderCalendar();updateSelected()}
+function setPatternFields(){$("customField").hidden=$("pattern").value!=="custom";$("weeklyField").hidden=$("pattern").value!=="weekly"}
+function download(name,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function stamp(d,t){let [h,m]=t.split(":").map(Number);let x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m);return `${x.getFullYear()}${String(x.getMonth()+1).padStart(2,"0")}${String(x.getDate()).padStart(2,"0")}T${String(x.getHours()).padStart(2,"0")}${String(x.getMinutes()).padStart(2,"0")}00`}
+function icsEscape(s){return String(s).replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;")}
+function exportICS(){let r=range(),name=$("name").value.trim()||"My Work Schedule",lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ShiftCycle//Schedule//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];r.forEach((d,i)=>{let k=iso(d),s=status(d),uid=`shiftcycle-${k}-${Math.random().toString(36).slice(2,8)}@shiftcycle.local`;lines.push("BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp(new Date(),"00:00"));if(s==="work"){let start=stamp(d,$("shiftStart").value),[eh,em]=$("shiftEnd").value.split(":").map(Number),[sh,sm]=$("shiftStart").value.split(":").map(Number);let dur=(eh*60+em)-(sh*60+sm);let endDate=dur<=0?addDays(d,1):d;lines.push("DTSTART:"+start,"DTEND:"+stamp(endDate,$("shiftEnd").value),"SUMMARY:"+icsEscape(name+" — Work shift"),"DESCRIPTION:"+icsEscape("Created with ShiftCycle"))}else{let next=addDays(d,1),summary=s==="off"?"Day off":s==="holiday"?"Holiday":"Vacation";lines.push("DTSTART;VALUE=DATE:"+k.replace(/-/g,""),"DTEND;VALUE=DATE:"+iso(next).replace(/-/g,""),"SUMMARY:"+icsEscape(name+" — "+summary))}lines.push("END:VEVENT")});lines.push("END:VCALENDAR");download("shiftcycle-calendar.ics",lines.join("\r\n"),"text/calendar;charset=utf-8")}
+function exportCSV(){let rows=[["Date","Day","Status","Start","End","Hours"]];range().forEach(d=>{let s=status(d);rows.push([iso(d),weekFull[d.getDay()],s.toUpperCase(),s==="work"?$("shiftStart").value:"",s==="work"?$("shiftEnd").value:"",s==="work"?hours().toFixed(2):"0"]) });download("shiftcycle-schedule.csv",rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n"),"text/csv;charset=utf-8")}
+function config(){return {name:$("name").value,startDate:$("startDate").value,pattern:$("pattern").value,customPattern:$("customPattern").value,shiftStart:$("shiftStart").value,shiftEnd:$("shiftEnd").value,horizon:$("horizon").value,weekdays:[...document.querySelectorAll("#weekdayChecks input:checked")].map(x=>+x.value),overrides,special}}
+function apply(c){$("name").value=c.name||"My Work Schedule";$("startDate").value=c.startDate||"2027-01-04";$("pattern").value=c.pattern||"WWWWWOOWWWWWOOO";$("customPattern").value=c.customPattern||"WWWWWOOWWWWWOOO";$("shiftStart").value=c.shiftStart||"05:00";$("shiftEnd").value=c.shiftEnd||"17:00";$("horizon").value=c.horizon||"12";overrides=c.overrides||{};special=c.special||{};let checks=[...document.querySelectorAll("#weekdayChecks input")];checks.forEach(x=>x.checked=(c.weekdays||[1,2,3,4,5]).includes(+x.value));setPatternFields();viewDate=new Date(parse($("startDate").value).getFullYear(),parse($("startDate").value).getMonth(),1);selected=null;render()}
+function saved(){let arr=JSON.parse(localStorage.getItem("shiftcycle-saved")||"[]");$("savedList").innerHTML=arr.length?arr.map((x,i)=>`<div class="savedrow"><span>${esc(x.name||"Untitled schedule")}</span><span><button data-load="${i}">Load</button> <button data-del="${i}">Delete</button></span></div>`).join(""):'<p class="note">No saved schedules yet.</p>';document.querySelectorAll("[data-load]").forEach(b=>b.onclick=()=>apply(arr[+b.dataset.load]));document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{arr.splice(+b.dataset.del,1);localStorage.setItem("shiftcycle-saved",JSON.stringify(arr));saved()})}
+function init(){let checks=weekFull.map((d,i)=>`<label><input type="checkbox" value="${i}" ${i>=1&&i<=5?"checked":""}>${d.slice(0,2)}</label>`).join("");$("weekdayChecks").innerHTML=checks;$("pattern").addEventListener("change",()=>{setPatternFields();render()});["startDate","shiftStart","shiftEnd","horizon","customPattern"].forEach(id=>$(id).addEventListener("change",()=>{if(id==="startDate")viewDate=new Date(parse($("startDate").value).getFullYear(),parse($("startDate").value).getMonth(),1);render()}));$("weekdayChecks").addEventListener("change",render);
+$("generate").onclick=()=>{overrides={};special={};selected=null;viewDate=new Date(parse($("startDate").value).getFullYear(),parse($("startDate").value).getMonth(),1);render()};
+$("reset").onclick=()=>{overrides={};special={};selected=null;render()};
+$("prev").onclick=()=>{viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()-1,1);renderCalendar()};$("next").onclick=()=>{viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()+1,1);renderCalendar()};
+$("toggleDay").onclick=()=>{if(!selected)return;let d=parse(selected);overrides[selected]=status(d)!=="work";delete special[selected];render()};
+$("holiday").onclick=()=>{if(selected){special[selected]="holiday";delete overrides[selected];render()}};
+$("vacation").onclick=()=>{if(selected){special[selected]="vacation";delete overrides[selected];render()}};
+$("clearSpecial").onclick=()=>{if(selected){delete special[selected];delete overrides[selected];render()}};
+$("exportIcs").onclick=exportICS;$("exportCsv").onclick=exportCSV;
+$("save").onclick=()=>{let arr=JSON.parse(localStorage.getItem("shiftcycle-saved")||"[]");arr.unshift(config());localStorage.setItem("shiftcycle-saved",JSON.stringify(arr.slice(0,30)));saved()};
+setPatternFields();saved();render()}
+init();
+})();
+</script>
+</body>
+</html>
