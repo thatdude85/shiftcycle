@@ -89,11 +89,17 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:#8993a3;font-siz
  .cal-head h3{font-size:17px}.actions .btn{font-size:12px;padding:10px 9px}
 }
 
+
+.about-wrap{max-width:1180px;margin:0 auto;padding:0 20px 34px}.about-panel{background:#fff;border:1px solid #e3e8f0;border-radius:20px;padding:24px;box-shadow:0 14px 36px rgba(17,31,56,.07)}.about-kicker{color:#98712c;font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;margin:0 0 7px}.about-panel h2{color:var(--navy);font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0 0 10px;letter-spacing:-.5px}.about-panel p{color:#657187;font-size:14px;max-width:850px;margin:0 0 12px}.about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.about-card{background:#f7f9fc;border:1px solid #e8edf3;border-radius:14px;padding:15px}.about-card strong{display:block;color:var(--navy);font-size:13px;margin-bottom:5px}.about-card span{display:block;color:#718096;font-size:12px}.about-note{margin-top:16px!important;padding-top:14px;border-top:1px solid var(--line);font-size:12px!important}@media(max-width:650px){.about-wrap{padding:0 12px 26px}.about-panel{padding:17px}.about-grid{grid-template-columns:1fr}}
+
+.support-wrap{max-width:1180px;margin:0 auto;padding:0 20px 26px}.support-panel{background:#fff;border:1px solid #e3e8f0;border-radius:20px;padding:24px;box-shadow:0 14px 36px rgba(17,31,56,.06);margin-bottom:16px}.support-kicker{color:#98712c;font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;margin:0 0 7px}.support-panel h2{color:var(--navy);font-size:clamp(22px,3vw,28px);margin:0 0 9px}.support-intro{color:#657187;font-size:14px;margin:0 0 16px}.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.help-step{background:#f7f9fc;border:1px solid #e8edf3;border-radius:14px;padding:15px}.help-step strong{display:block;color:var(--navy);font-size:13px;margin-bottom:5px}.help-step p{color:#718096;font-size:12px;margin:0}.faq-list{display:grid;gap:9px}.faq-item{border:1px solid #e8edf3;border-radius:12px;padding:13px 15px;background:#fff}.faq-item summary{cursor:pointer;color:var(--navy);font-weight:800;font-size:13px}.faq-item p{color:#657187;font-size:13px;margin:9px 0 0}.support-nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}.support-nav a{color:#98712c;font-size:12px;font-weight:800;text-decoration:none}.support-nav a:hover{text-decoration:underline}
+@media(max-width:650px){.support-wrap{padding:0 12px 20px}.support-panel{padding:17px}.help-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header><div class="brand"><div class="mark">SC</div><div><h1>ShiftCycle</h1><p>Build your rotation. Own your time.</p></div></div></header>
-<main>
+<main id="planner">
 <div class="intro"><h2>Make your schedule work for you.</h2><p>Build a repeating rotation, fine-tune individual days, and export your shifts straight to your calendar.</p>
 <button class="btn dark" id="installApp" hidden style="margin-top:14px">Install ShiftCycle</button>
 <p id="installHelp" class="note" hidden>On iPhone or iPad: tap Share, then “Add to Home Screen.”</p></div>
@@ -158,7 +164,42 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:#8993a3;font-siz
 </section>
 </div>
 </main>
-<footer>ShiftCycle is a browser-based planner. Schedule data is stored locally in this browser. Exported calendar files are created on your device.</footer>
+
+<section class="about-wrap" id="about" aria-labelledby="aboutTitle"><div class="about-panel"><p class="about-kicker">About ShiftCycle</p><h2 id="aboutTitle">Your schedule. Your time. Your control.</h2><p>ShiftCycle is a free, straightforward work-schedule planner built for people whose work lives follow rotating shifts, long days, overnight hours, and changing patterns. Create a schedule that fits your rotation, make adjustments when life changes, and see your workdays and days off in one clear calendar.</p><div class="about-grid"><div class="about-card"><strong>Made for rotating work</strong><span>Set a repeating work pattern, choose shift times, and plan schedules up to three years ahead.</span></div><div class="about-card"><strong>Keep your schedule handy</strong><span>Save schedules on your device, review work-hour and pay-period estimates, and export events to your calendar.</span></div><div class="about-card"><strong>Free and account-free</strong><span>No subscription or sign-in is required. Your saved schedules stay in your browser on the device where you created them.</span></div></div><p class="about-note"><strong>Privacy and estimates:</strong> ShiftCycle stores saved schedule information locally in your browser; it does not upload your schedules to a ShiftCycle account or server. If you clear browser data or switch devices, locally saved schedules may be lost and do not automatically sync. Pay-period and overtime figures are planning estimates, not payroll calculations. Always confirm pay rules and hours with your employer.</p></div></section>
+
+<section class="support-wrap" id="help" aria-labelledby="helpTitle">
+ <div class="support-panel">
+  <p class="support-kicker">Help Center</p><h2 id="helpTitle">Getting started with ShiftCycle</h2>
+  <p class="support-intro">A quick guide to setting up and managing your work rotation.</p>
+  <div class="help-grid">
+   <div class="help-step"><strong>1. Choose your rotation</strong><p>Select a preset work pattern or enter a custom sequence to match your work and off days.</p></div>
+   <div class="help-step"><strong>2. Set your shift hours</strong><p>Choose your start and end times. For overnight work, enter the evening start time and the next-morning end time.</p></div>
+   <div class="help-step"><strong>3. Set your start date</strong><p>Choose the date your rotation begins, then select how far ahead you want to plan.</p></div>
+   <div class="help-step"><strong>4. Save your schedule</strong><p>Use Save Schedule to store a copy in this browser. Use the saved-schedule controls to load a saved rotation later.</p></div>
+   <div class="help-step"><strong>5. Adjust individual days</strong><p>Select a date on the calendar to change it or mark it as a holiday or vacation day, where those controls are available.</p></div>
+   <div class="help-step"><strong>6. Export your calendar</strong><p>Use the calendar export to download an .ics file for Apple Calendar, Google Calendar, or Outlook. Import the file into your calendar app.</p></div>
+  </div>
+  <div class="support-nav"><a href="#planner">Back to planner ↑</a><a href="#faq">Read frequently asked questions ↓</a></div>
+ </div>
+</section>
+<section class="support-wrap" id="faq" aria-labelledby="faqTitle">
+ <div class="support-panel">
+  <p class="support-kicker">Frequently Asked Questions</p><h2 id="faqTitle">ShiftCycle FAQ</h2>
+  <div class="faq-list">
+   <details class="faq-item"><summary>Is ShiftCycle free?</summary><p>Yes. ShiftCycle is designed to be free to use. No account, subscription, or sign-in is required.</p></details>
+   <details class="faq-item"><summary>Where are my saved schedules stored?</summary><p>Saved schedules are stored locally in your browser on the device you used to create them. They are not automatically uploaded or synced to another phone or computer.</p></details>
+   <details class="faq-item"><summary>Will my schedule transfer to a new phone?</summary><p>Not automatically. Export your calendar events before changing devices, and keep a separate record of any schedule setup you may need to recreate.</p></details>
+   <details class="faq-item"><summary>Can I schedule overnight shifts?</summary><p>Yes. Set a shift start time in the evening and an end time after midnight. Check the calendar dates and exported event in your calendar app to confirm they appear as expected.</p></details>
+   <details class="faq-item"><summary>Are pay-period and overtime numbers official payroll figures?</summary><p>No. They are planning estimates based on the schedule and settings you enter. They may not reflect employer policies, breaks, local overtime laws, or payroll cutoffs. Confirm actual figures with your employer.</p></details>
+   <details class="faq-item"><summary>How do I add ShiftCycle to my iPhone?</summary><p>Open ShiftCycle in Safari, tap the Share button, choose Add to Home Screen, then tap Add. Open it from the new home-screen icon.</p></details>
+   <details class="faq-item"><summary>Does ShiftCycle work offline?</summary><p>After the website has loaded online and its offline files have been cached, the app may open without an internet connection. Some browser features and calendar imports still depend on your device and calendar app.</p></details>
+   <details class="faq-item"><summary>What happens if I clear my browser data?</summary><p>Clearing website data may remove saved schedules stored in that browser. Export or otherwise keep a backup of important schedule information before clearing data.</p></details>
+  </div>
+  <div class="support-nav"><a href="#planner">Back to planner ↑</a><a href="#about">About ShiftCycle</a></div>
+ </div>
+</section>
+
+<footer><a href="#help" style="color:#98712c;font-weight:800;text-decoration:none">Help</a> &nbsp;·&nbsp; <a href="#faq" style="color:#98712c;font-weight:800;text-decoration:none">FAQ</a> &nbsp;·&nbsp; <a href="#about" style="color:#98712c;font-weight:800;text-decoration:none">About ShiftCycle</a> &nbsp;·&nbsp; ShiftCycle is a browser-based planner. Schedule data is stored locally in this browser. Exported calendar files are created on your device.</footer>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), MS=86400000, weekNames=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], weekFull=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
