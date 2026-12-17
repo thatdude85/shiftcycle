@@ -6,32 +6,89 @@
 <meta name="theme-color" content="#101c35">
 <title>ShiftCycle — Work Schedule Planner</title>
 <style>
-:root{--navy:#101c35;--navy2:#192a4b;--gold:#d7ad54;--ink:#172033;--muted:#6d7789;--line:#e3e7ee;--bg:#f4f6fa;--green:#dff3e7;--greenink:#17633b;--off:#edf0f5;--white:#fff;--radius:18px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(125deg,var(--navy),#20385f);color:#fff;padding:24px max(20px,calc((100vw - 1160px)/2));border-bottom:4px solid var(--gold)}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:22px}.brand h1{font-size:23px;letter-spacing:.4px;margin:0}.brand p{margin:2px 0 0;color:#c9d3e4;font-size:13px}
-main{max-width:1160px;margin:24px auto;padding:0 18px 40px}.intro{margin-bottom:18px}.intro h2{margin:0 0 5px;font-size:25px}.intro p{margin:0;color:var(--muted)}
-.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 4px 18px #16254408}
-.panel h3{margin:0 0 14px;font-size:17px}.field{margin:0 0 13px}.field label,.small-label{display:block;font-size:12px;font-weight:750;color:#4e5a6e;margin-bottom:6px;text-transform:uppercase;letter-spacing:.45px}
-input,select,textarea{width:100%;border:1px solid #d5dbe5;border-radius:10px;padding:10px 11px;font:inherit;color:var(--ink);background:#fff;min-height:42px}
-input:focus,select:focus,textarea:focus{outline:2px solid #d7ad5570;border-color:var(--gold)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.days label{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:7px 0;font-size:12px;font-weight:700;cursor:pointer}.days input{display:none}.days label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
-.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:750;cursor:pointer;font-size:14px}.primary{background:var(--gold);color:#1b2433}.dark{background:var(--navy);color:#fff}.light{background:#eef1f6;color:var(--navy)}.danger{background:#fff0ef;color:#9d2f2b}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions .btn{flex:1}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:#f6f8fb;border:1px solid var(--line);border-radius:13px;padding:12px}.stat strong{display:block;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}
-.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.cal-head h3{margin:0;font-size:19px}.monthnav{display:flex;gap:6px}.monthnav button{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-size:18px}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekday{text-align:center;font-size:11px;color:var(--muted);font-weight:800;padding:4px 0}.day{border:1px solid var(--line);background:#fff;border-radius:11px;min-height:76px;padding:7px 6px;text-align:left;cursor:pointer;position:relative;color:var(--ink)}.day.empty{border:0;background:transparent;cursor:default}.day .num{font-size:13px;font-weight:800}.day .tag{display:block;margin-top:6px;font-size:10px;font-weight:800;line-height:1.2}.day.work{background:var(--green);border-color:#bfe4ce;color:var(--greenink)}.day.off{background:var(--off);color:#657084}.day.holiday{background:#fff1d6;border-color:#f2d49a;color:#80520b}.day.vacation{background:#e8e5ff;border-color:#d0caff;color:#51439a}.day.selected{outline:3px solid var(--gold);outline-offset:1px}.day.outside{opacity:.38}
-.legend{display:flex;flex-wrap:wrap;gap:13px;margin:12px 0 0;color:var(--muted);font-size:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
-.editbox{margin-top:14px;padding:13px;border:1px dashed #cbd3df;border-radius:12px;background:#fafbfd}.editbox strong{display:block;margin-bottom:8px}.saved{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.savedrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f0f2f5}.savedrow span{font-size:13px;font-weight:650}.savedrow button{border:0;background:#eef1f6;border-radius:8px;padding:6px 9px;cursor:pointer}
-.note{font-size:12px;color:var(--muted);margin:10px 0 0}.notice{padding:12px;border-radius:12px;background:#fff8e9;border:1px solid #f0dfb7;color:#73531a;font-size:13px;margin-top:14px}
-footer{max-width:1160px;margin:0 auto;padding:0 18px 28px;color:#778194;font-size:12px}
+
+:root{
+ --navy:#0c1830;--navy2:#172b4d;--gold:#d9b15c;--gold2:#f0d99e;
+ --ink:#182338;--muted:#718096;--line:#e5e9f0;--bg:#f3f5f9;--green:#e2f4e9;
+ --greenink:#17643d;--off:#eef1f6;--white:#fff;--radius:20px;
+ --shadow:0 14px 36px rgba(17,31,56,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#eaf0f8 0,#f5f7fa 310px);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:radial-gradient(ellipse at 82% -20%,#35527d 0,transparent 42%),linear-gradient(120deg,var(--navy),#1b3155);color:#fff;padding:19px max(20px,calc((100vw - 1180px)/2));border-bottom:3px solid var(--gold);box-shadow:0 8px 24px #0c183022}
+.brand{display:flex;align-items:center;gap:13px;max-width:1180px;margin:auto}
+.mark{width:46px;height:46px;border:1.5px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-weight:900;font-size:19px;letter-spacing:-1px;background:#ffffff0c;box-shadow:inset 0 0 0 4px #ffffff08}
+.brand h1{font-size:23px;letter-spacing:.2px;margin:0;font-weight:850}.brand p{margin:1px 0 0;color:#c5d1e2;font-size:12px;letter-spacing:.35px}
+.brand:after{content:"FREE • NO ACCOUNT";margin-left:auto;border:1px solid #ffffff38;background:#ffffff0c;border-radius:999px;padding:7px 11px;color:#e8d5a5;font-size:10px;font-weight:850;letter-spacing:1px}
+main{max-width:1180px;margin:30px auto;padding:0 20px 48px}
+.intro{margin-bottom:20px;padding:3px 2px 7px}
+.intro:before{content:"YOUR TIME, YOUR ROTATION";display:block;color:#98712c;font-size:10px;font-weight:900;letter-spacing:1.8px;margin-bottom:7px}
+.intro h2{margin:0 0 5px;font-size:clamp(25px,3vw,32px);line-height:1.15;letter-spacing:-.8px;color:var(--navy);font-weight:850}
+.intro p{margin:0;color:var(--muted);font-size:14px;max-width:650px}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--white);border:1px solid #e3e8f0;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 15px;font-size:16px;letter-spacing:-.2px;color:var(--navy);font-weight:800}
+.field{margin:0 0 14px}
+.field label,.small-label{display:block;font-size:10px;font-weight:850;color:#647187;margin-bottom:6px;text-transform:uppercase;letter-spacing:.8px}
+input,select,textarea{width:100%;border:1px solid #dce2eb;border-radius:11px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink);background:#fbfcfe;min-height:43px;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px #d9b15c28;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.days label{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:7px 0;font-size:11px;font-weight:800;cursor:pointer;background:#fbfcfe}
+.days input{display:none}.days label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:800;cursor:pointer;font-size:13px;letter-spacing:.1px;transition:transform .15s,filter .15s,box-shadow .15s}
+.btn:hover{filter:brightness(1.03);transform:translateY(-1px)}.btn:active{transform:translateY(0)}
+.primary{background:linear-gradient(135deg,#e7c878,#d2a647);color:#182338;box-shadow:0 5px 14px #c89b3b30}
+.dark{background:linear-gradient(135deg,#1c3155,#0c1830);color:#fff;box-shadow:0 5px 14px #0c183025}
+.light{background:#f0f3f8;color:#273852;border:1px solid #e5e9f0}.danger{background:#fff0ef;color:#9d2f2b}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.actions .btn{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:linear-gradient(145deg,#fbfcfe,#f3f6fa);border:1px solid #e7ebf1;border-radius:14px;padding:13px 14px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:38px;height:38px;border-radius:50%;background:#d9b15c14;right:-12px;top:-12px}
+.stat strong{display:block;font-size:24px;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.6px}.stat span{font-size:10px;color:#78849a;font-weight:850;text-transform:uppercase;letter-spacing:.8px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.cal-head h3{margin:0;font-size:19px;color:var(--navy);font-weight:850;letter-spacing:-.4px}
+.monthnav{display:flex;gap:6px}.monthnav button{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:11px;cursor:pointer;font-size:20px;color:var(--navy);box-shadow:0 2px 6px #15264308}
+.monthnav button:hover{border-color:var(--gold);background:#fffcf5}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.weekday{text-align:center;font-size:10px;color:#8792a4;font-weight:900;padding:5px 0;text-transform:uppercase;letter-spacing:.7px}
+.day{border:1px solid #e6eaf0;background:#fff;border-radius:12px;min-height:78px;padding:8px 7px;text-align:left;cursor:pointer;position:relative;color:var(--ink);transition:transform .12s,border .12s,box-shadow .12s}
+.day:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 5px 12px #1a2b460e;border-color:#c7d0dd}
+.day.empty{border:0;background:transparent;cursor:default;box-shadow:none}
+.day .num{font-size:13px;font-weight:850}
+.day .tag{display:inline-block;margin-top:7px;font-size:9px;font-weight:900;line-height:1.2;letter-spacing:.4px}
+.day.work{background:linear-gradient(145deg,#e9f8ef,#dff2e7);border-color:#c5e7d1;color:var(--greenink)}
+.day.off{background:#f1f3f7;color:#68758a}
+.day.holiday{background:#fff6e5;border-color:#f1d9a8;color:#85570d}
+.day.vacation{background:#f0eeff;border-color:#d9d3ff;color:#51439a}
+.day.selected{outline:3px solid var(--gold);outline-offset:1px;z-index:1}
+.day.outside{opacity:.35}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:13px 0 0;color:#738096;font-size:11px;font-weight:650}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.editbox{margin-top:16px;padding:14px;border:1px solid #e4e9f0;border-radius:14px;background:#fafbfd}
+.editbox strong{display:block;margin-bottom:10px;color:var(--navy);font-size:13px}
+.saved{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.savedrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #f0f2f5}
+.savedrow span{font-size:12px;font-weight:700}.savedrow button{border:0;background:#eef1f6;border-radius:8px;padding:6px 9px;cursor:pointer;color:#34435a;font-size:11px;font-weight:750}
+.note{font-size:11px;color:#8792a4;margin:10px 0 0}
+.payline{display:flex;flex-wrap:wrap;gap:6px 18px;color:#59677d;font-size:12px}.payline b{color:var(--navy)}\n.notice{padding:13px 14px;border-radius:13px;background:#fff9ec;border:1px solid #f0e1bd;color:#76571d;font-size:12px;margin-top:14px}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:#8993a3;font-size:11px;text-align:center}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:480px){header{padding:18px}.brand h1{font-size:20px}main{margin:16px auto;padding:0 12px 30px}.panel{padding:14px}.day{min-height:64px;padding:5px 4px}.day .tag{font-size:9px}.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:19px}.cal-head h3{font-size:17px}}
+@media(max-width:480px){
+ header{padding:16px}.brand h1{font-size:20px}.brand:after{font-size:8px;padding:6px 8px}
+ main{margin:21px auto;padding:0 12px 32px}.panel{padding:14px;border-radius:16px}
+ .day{min-height:62px;padding:6px 4px;border-radius:9px}.day .tag{font-size:8px}.calendar{gap:4px}
+ .stats{gap:6px}.stat{padding:10px 8px}.stat strong{font-size:20px}.stat span{font-size:9px}
+ .cal-head h3{font-size:17px}.actions .btn{font-size:12px;padding:10px 9px}
+}
+
 </style>
 </head>
 <body>
 <header><div class="brand"><div class="mark">SC</div><div><h1>ShiftCycle</h1><p>Build your rotation. Own your time.</p></div></div></header>
 <main>
-<div class="intro"><h2>Work schedule planner</h2><p>Create a repeating schedule, make day-by-day changes, and download a calendar file for your phone.</p></div>
+<div class="intro"><h2>Make your schedule work for you.</h2><p>Build a repeating rotation, fine-tune individual days, and export your shifts straight to your calendar.</p></div>
 <div class="layout">
 <section class="panel">
 <h3>Schedule setup</h3>
@@ -41,6 +98,10 @@ footer{max-width:1160px;margin:0 auto;padding:0 18px 28px;color:#778194;font-siz
 <option value="WWWWWOOWWWWWOOO">5 on / 2 off / 5 on / 3 off (15-day)</option>
 <option value="WWOOWWWOOWWWOO">2-2-3 rotation (14-day)</option>
 <option value="WWWWOOOO">4 on / 4 off</option>
+<option value="WWWOOOO">3 on / 4 off</option>
+<option value="WWWWOOO">4 on / 3 off</option>
+<option value="WWWOOOWWOOO">3-3-2-3 rotation (11-day)</option>
+<option value="WWWOOWWOO">3-2-2-2 rotation (9-day)</option>
 <option value="WWWWWOO">5 on / 2 off</option>
 <option value="WWWWWWO">6 on / 1 off</option>
 <option value="WWWWWWWOOOOOOO">7 on / 7 off</option>
@@ -56,6 +117,14 @@ footer{max-width:1160px;margin:0 auto;padding:0 18px 28px;color:#778194;font-siz
 <div class="field"><label for="shiftEnd">Shift ends</label><input id="shiftEnd" type="time" value="17:00"></div>
 </div>
 <div class="field"><label for="horizon">Generate schedule for</label><select id="horizon"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12" selected>1 year</option><option value="24">2 years</option><option value="36">3 years</option></select></div>
+<div class="field" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+<label>Pay-period calendar</label>
+<div class="two">
+<div><label for="payType">Pay frequency</label><select id="payType"><option value="weekly">Weekly</option><option value="biweekly" selected>Every 2 weeks</option><option value="semimonthly">Twice monthly (1st–15th / 16th–end)</option><option value="monthly">Monthly</option></select></div>
+<div><label for="payAnchor">Pay-period start</label><input id="payAnchor" type="date" value="2027-01-04"></div>
+</div>
+<p class="note">For weekly and biweekly periods, choose the first day of a known pay period. Semimonthly and monthly periods follow calendar dates.</p>
+</div>
 <div class="actions"><button class="btn dark" id="generate">Generate schedule</button><button class="btn light" id="reset">Reset edits</button></div>
 <div class="saved"><h3>Saved on this device</h3><div id="savedList"><p class="note">No saved schedules yet.</p></div><div class="actions" style="margin-top:10px"><button class="btn light" id="save">Save schedule</button></div><p class="note">Saved schedules stay in this browser on this device. They are not uploaded to a server.</p></div>
 </section>
@@ -63,7 +132,14 @@ footer{max-width:1160px;margin:0 auto;padding:0 18px 28px;color:#778194;font-siz
 <div class="stats">
 <div class="stat"><strong id="workCount">—</strong><span>Workdays</span></div>
 <div class="stat"><strong id="offCount">—</strong><span>Days off</span></div>
-<div class="stat"><strong id="hoursCount">—</strong><span>Scheduled hours</span></div>
+<div class="stat"><strong id="hoursCount">—</strong><span>Total hours</span></div>
+<div class="stat"><strong id="weekHours">—</strong><span>This week</span></div>
+<div class="stat"><strong id="monthHours">—</strong><span>This month</span></div>
+<div class="stat"><strong id="overtimeHours">—</strong><span>OT over 40/wk</span></div>
+</div>
+<div class="editbox" id="paySummary" style="margin-bottom:15px">
+<strong>Pay-period summary</strong>
+<div id="payPeriodText" class="note">Choose a pay frequency and start date to view period totals.</div>
 </div>
 <div class="cal-head"><h3 id="monthTitle">Calendar</h3><div class="monthnav"><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button></div></div>
 <div class="calendar" id="calendar"></div>
@@ -89,7 +165,30 @@ if(!p)return false;let delta=Math.round((new Date(d.getFullYear(),d.getMonth(),d
 function status(d){let k=iso(d);if(special[k])return special[k];if(overrides[k]!==undefined)return overrides[k]?"work":"off";return baseWork(d)?"work":"off"}
 function range(){let s=parse($("startDate").value), end=new Date(s.getFullYear(),s.getMonth()+Number($("horizon").value),s.getDate(),12);let a=[];for(let d=new Date(s);d<end;d=addDays(d,1))a.push(new Date(d));return a}
 function hours(){let [sh,sm]=$("shiftStart").value.split(":").map(Number),[eh,em]=$("shiftEnd").value.split(":").map(Number);let n=(eh*60+em)-(sh*60+sm);if(n<=0)n+=1440;return n/60}
-function updateStats(){let r=range(),w=0,o=0,h=0;r.forEach(d=>{let s=status(d);if(s==="work"){w++;h+=hours()}else o++});$("workCount").textContent=w;$("offCount").textContent=o;$("hoursCount").textContent=Number(h.toFixed(1)).toLocaleString()}
+function dateRange(a,b){let out=[];for(let d=new Date(a);d<b;d=addDays(d,1))out.push(new Date(d));return out}
+function payBounds(d){
+ let type=$("payType").value, anchor=parse($("payAnchor").value||$("startDate").value), start,end;
+ if(type==="weekly"||type==="biweekly"){
+  let span=type==="weekly"?7:14, delta=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate(),12)-anchor)/MS), idx=Math.floor(delta/span);
+  start=addDays(anchor,idx*span);end=addDays(start,span);
+ }else if(type==="semimonthly"){
+  start=new Date(d.getFullYear(),d.getMonth(),d.getDate()<=15?1:16,12);
+  end=d.getDate()<=15?new Date(d.getFullYear(),d.getMonth(),16,12):new Date(d.getFullYear(),d.getMonth()+1,1,12);
+ }else{start=new Date(d.getFullYear(),d.getMonth(),1,12);end=new Date(d.getFullYear(),d.getMonth()+1,1,12)}
+ return {start,end};
+}
+function totalHours(a,b){let total=0;for(let d of dateRange(a,b))if(status(d)==="work")total+=hours();return total}
+function updateStats(){
+ let r=range(),w=0,o=0,h=0;r.forEach(d=>{let s=status(d);if(s==="work"){w++;h+=hours()}else o++});
+ $("workCount").textContent=w;$("offCount").textContent=o;$("hoursCount").textContent=Number(h.toFixed(1)).toLocaleString();
+ let now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);
+ let weekStart=addDays(today,-today.getDay()),weekEnd=addDays(weekStart,7),monthStart=new Date(today.getFullYear(),today.getMonth(),1,12),monthEnd=new Date(today.getFullYear(),today.getMonth()+1,1,12);
+ let wh=totalHours(weekStart,weekEnd),mh=totalHours(monthStart,monthEnd),ot=0;
+ for(let d=new Date(weekStart);d<weekEnd;d=addDays(d,7)){let weekEnd2=addDays(d,7);ot+=Math.max(0,totalHours(d,weekEnd2)-40)}
+ $("weekHours").textContent=wh.toFixed(1);$("monthHours").textContent=mh.toFixed(1);$("overtimeHours").textContent=ot.toFixed(1);
+ let ref=selected?parse(selected):today, pb=payBounds(ref),ph=totalHours(pb.start,pb.end),pd=dateRange(pb.start,pb.end).filter(d=>status(d)==="work").length;
+ $("payPeriodText").innerHTML=`<div class="payline"><span><b>Period:</b> ${pb.start.toLocaleDateString()} – ${addDays(pb.end,-1).toLocaleDateString()}</span><span><b>Workdays:</b> ${pd}</span><span><b>Hours:</b> ${ph.toFixed(1)}</span></div>`;
+}
 function renderCalendar(){let y=viewDate.getFullYear(),m=viewDate.getMonth(),first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();$("monthTitle").textContent=viewDate.toLocaleDateString(undefined,{month:"long",year:"numeric"});let html=weekNames.map(n=>`<div class="weekday">${n}</div>`).join("");for(let i=0;i<first;i++)html+='<div class="day empty"></div>';for(let n=1;n<=last;n++){let d=new Date(y,m,n,12),k=iso(d),s=status(d),inRange=d>=parse($("startDate").value)&&d<new Date(parse($("startDate").value).getFullYear(),parse($("startDate").value).getMonth()+Number($("horizon").value),parse($("startDate").value).getDate(),12);let label=s==="work"?"WORK":s==="off"?"OFF":s.toUpperCase();html+=`<button class="day ${s} ${selected===k?"selected":""} ${inRange?"":"outside"}" data-date="${k}" ${inRange?"":"disabled"}><span class="num">${n}</span><span class="tag">${label}</span></button>`} $("calendar").innerHTML=html;document.querySelectorAll(".day[data-date]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.date;updateSelected();renderCalendar()}))}
 function updateSelected(){let ok=!!selected;["toggleDay","holiday","vacation","clearSpecial"].forEach(id=>$(id).disabled=!ok);if(!ok){$("selectedLabel").textContent="Select a date to edit it";return}let d=parse(selected),s=status(d);$("selectedLabel").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+" · "+s.toUpperCase()}
 function render(){updateStats();renderCalendar();updateSelected()}
@@ -99,10 +198,10 @@ function stamp(d,t){let [h,m]=t.split(":").map(Number);let x=new Date(d.getFullY
 function icsEscape(s){return String(s).replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;")}
 function exportICS(){let r=range(),name=$("name").value.trim()||"My Work Schedule",lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ShiftCycle//Schedule//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];r.forEach((d,i)=>{let k=iso(d),s=status(d),uid=`shiftcycle-${k}-${Math.random().toString(36).slice(2,8)}@shiftcycle.local`;lines.push("BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp(new Date(),"00:00"));if(s==="work"){let start=stamp(d,$("shiftStart").value),[eh,em]=$("shiftEnd").value.split(":").map(Number),[sh,sm]=$("shiftStart").value.split(":").map(Number);let dur=(eh*60+em)-(sh*60+sm);let endDate=dur<=0?addDays(d,1):d;lines.push("DTSTART:"+start,"DTEND:"+stamp(endDate,$("shiftEnd").value),"SUMMARY:"+icsEscape(name+" — Work shift"),"DESCRIPTION:"+icsEscape("Created with ShiftCycle"))}else{let next=addDays(d,1),summary=s==="off"?"Day off":s==="holiday"?"Holiday":"Vacation";lines.push("DTSTART;VALUE=DATE:"+k.replace(/-/g,""),"DTEND;VALUE=DATE:"+iso(next).replace(/-/g,""),"SUMMARY:"+icsEscape(name+" — "+summary))}lines.push("END:VEVENT")});lines.push("END:VCALENDAR");download("shiftcycle-calendar.ics",lines.join("\r\n"),"text/calendar;charset=utf-8")}
 function exportCSV(){let rows=[["Date","Day","Status","Start","End","Hours"]];range().forEach(d=>{let s=status(d);rows.push([iso(d),weekFull[d.getDay()],s.toUpperCase(),s==="work"?$("shiftStart").value:"",s==="work"?$("shiftEnd").value:"",s==="work"?hours().toFixed(2):"0"]) });download("shiftcycle-schedule.csv",rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n"),"text/csv;charset=utf-8")}
-function config(){return {name:$("name").value,startDate:$("startDate").value,pattern:$("pattern").value,customPattern:$("customPattern").value,shiftStart:$("shiftStart").value,shiftEnd:$("shiftEnd").value,horizon:$("horizon").value,weekdays:[...document.querySelectorAll("#weekdayChecks input:checked")].map(x=>+x.value),overrides,special}}
-function apply(c){$("name").value=c.name||"My Work Schedule";$("startDate").value=c.startDate||"2027-01-04";$("pattern").value=c.pattern||"WWWWWOOWWWWWOOO";$("customPattern").value=c.customPattern||"WWWWWOOWWWWWOOO";$("shiftStart").value=c.shiftStart||"05:00";$("shiftEnd").value=c.shiftEnd||"17:00";$("horizon").value=c.horizon||"12";overrides=c.overrides||{};special=c.special||{};let checks=[...document.querySelectorAll("#weekdayChecks input")];checks.forEach(x=>x.checked=(c.weekdays||[1,2,3,4,5]).includes(+x.value));setPatternFields();viewDate=new Date(parse($("startDate").value).getFullYear(),parse($("startDate").value).getMonth(),1);selected=null;render()}
+function config(){return {name:$("name").value,startDate:$("startDate").value,pattern:$("pattern").value,customPattern:$("customPattern").value,shiftStart:$("shiftStart").value,shiftEnd:$("shiftEnd").value,horizon:$("horizon").value,payType:$("payType").value,payAnchor:$("payAnchor").value,weekdays:[...document.querySelectorAll("#weekdayChecks input:checked")].map(x=>+x.value),overrides,special}}
+function apply(c){$("name").value=c.name||"My Work Schedule";$("startDate").value=c.startDate||"2027-01-04";$("pattern").value=c.pattern||"WWWWWOOWWWWWOOO";$("customPattern").value=c.customPattern||"WWWWWOOWWWWWOOO";$("shiftStart").value=c.shiftStart||"05:00";$("shiftEnd").value=c.shiftEnd||"17:00";$("horizon").value=c.horizon||"12";$("payType").value=c.payType||"biweekly";$("payAnchor").value=c.payAnchor||c.startDate||"2027-01-04";overrides=c.overrides||{};special=c.special||{};let checks=[...document.querySelectorAll("#weekdayChecks input")];checks.forEach(x=>x.checked=(c.weekdays||[1,2,3,4,5]).includes(+x.value));setPatternFields();viewDate=new Date(parse($("startDate").value).getFullYear(),parse($("startDate").value).getMonth(),1);selected=null;render()}
 function saved(){let arr=JSON.parse(localStorage.getItem("shiftcycle-saved")||"[]");$("savedList").innerHTML=arr.length?arr.map((x,i)=>`<div class="savedrow"><span>${esc(x.name||"Untitled schedule")}</span><span><button data-load="${i}">Load</button> <button data-del="${i}">Delete</button></span></div>`).join(""):'<p class="note">No saved schedules yet.</p>';document.querySelectorAll("[data-load]").forEach(b=>b.onclick=()=>apply(arr[+b.dataset.load]));document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{arr.splice(+b.dataset.del,1);localStorage.setItem("shiftcycle-saved",JSON.stringify(arr));saved()})}
-function init(){let checks=weekFull.map((d,i)=>`<label><input type="checkbox" value="${i}" ${i>=1&&i<=5?"checked":""}>${d.slice(0,2)}</label>`).join("");$("weekdayChecks").innerHTML=checks;$("pattern").addEventListener("change",()=>{setPatternFields();render()});["startDate","shiftStart","shiftEnd","horizon","customPattern"].forEach(id=>$(id).addEventListener("change",()=>{if(id==="startDate")viewDate=new Date(parse($("startDate").value).getFullYear(),parse($("startDate").value).getMonth(),1);render()}));$("weekdayChecks").addEventListener("change",render);
+function init(){let checks=weekFull.map((d,i)=>`<label><input type="checkbox" value="${i}" ${i>=1&&i<=5?"checked":""}>${d.slice(0,2)}</label>`).join("");$("weekdayChecks").innerHTML=checks;$("pattern").addEventListener("change",()=>{setPatternFields();render()});["startDate","shiftStart","shiftEnd","horizon","customPattern","payType","payAnchor"].forEach(id=>$(id).addEventListener("change",()=>{if(id==="startDate")viewDate=new Date(parse($("startDate").value).getFullYear(),parse($("startDate").value).getMonth(),1);render()}));$("weekdayChecks").addEventListener("change",render);
 $("generate").onclick=()=>{overrides={};special={};selected=null;viewDate=new Date(parse($("startDate").value).getFullYear(),parse($("startDate").value).getMonth(),1);render()};
 $("reset").onclick=()=>{overrides={};special={};selected=null;render()};
 $("prev").onclick=()=>{viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()-1,1);renderCalendar()};$("next").onclick=()=>{viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()+1,1);renderCalendar()};
