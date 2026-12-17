@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101c35">
+<meta name="description" content="A free work schedule planner with rotating shifts, pay-period estimates, and calendar exports.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ShiftCycle — Work Schedule Planner</title>
 <style>
 
@@ -88,7 +94,9 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:#8993a3;font-siz
 <body>
 <header><div class="brand"><div class="mark">SC</div><div><h1>ShiftCycle</h1><p>Build your rotation. Own your time.</p></div></div></header>
 <main>
-<div class="intro"><h2>Make your schedule work for you.</h2><p>Build a repeating rotation, fine-tune individual days, and export your shifts straight to your calendar.</p></div>
+<div class="intro"><h2>Make your schedule work for you.</h2><p>Build a repeating rotation, fine-tune individual days, and export your shifts straight to your calendar.</p>
+<button class="btn dark" id="installApp" hidden style="margin-top:14px">Install ShiftCycle</button>
+<p id="installHelp" class="note" hidden>On iPhone or iPad: tap Share, then “Add to Home Screen.”</p></div>
 <div class="layout">
 <section class="panel">
 <h3>Schedule setup</h3>
@@ -213,6 +221,12 @@ $("exportIcs").onclick=exportICS;$("exportCsv").onclick=exportCSV;
 $("save").onclick=()=>{let arr=JSON.parse(localStorage.getItem("shiftcycle-saved")||"[]");arr.unshift(config());localStorage.setItem("shiftcycle-saved",JSON.stringify(arr.slice(0,30)));saved()};
 setPatternFields();saved();render()}
 init();
+let installPrompt=null;const installButton=document.getElementById("installApp");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installButton.hidden=false});
+installButton.addEventListener("click",async()=>{if(!installPrompt){document.getElementById("installHelp").hidden=false;return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true});
+window.addEventListener("appinstalled",()=>{installButton.hidden=true});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone){installButton.hidden=false;installButton.textContent="How to install ShiftCycle"}
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Offline setup unavailable:",err)))}
 })();
 </script>
 </body>

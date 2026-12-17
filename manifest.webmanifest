@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "ShiftCycle \u2014 Work Schedule Planner",
+  "short_name": "ShiftCycle",
+  "description": "Free work schedule planner with rotating shifts and pay-period estimates.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#101c35",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
